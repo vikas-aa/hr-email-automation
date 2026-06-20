@@ -1,0 +1,144 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "82680b25-cf46-4646-a8a0-6a926aadaa6a",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$json.hr_email}}",
+        "subject": "Application for Software Development",
+        "emailType": "text",
+        "message": "Dear Sir,\n\nI hope you are doing well.\n\nI am writing to express my interest in software development opportunities within your organization. Currently, I am working as an App Developer, building scalable applications and gaining practical industry experience.\n\nI have hands-on experience in Flutter development along with Firebase, REST APIs, Docker, MERN, React Native, and AI-based RAG chatbot systems.\n\nPlease find my resume attached for your consideration. I would appreciate the opportunity to discuss how my skills can contribute to your team.\n\nThank you for your time and consideration.\n\nRegards,\nVikas Gupta",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {}
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        192
+      ],
+      "id": "101e0aff-d3ac-475b-a8bf-ea0feb564cb2",
+      "name": "Send a message",
+      "webhookId": "f89d5d76-ef3e-4bcc-82f3-d56c4634cc39",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "6hjKCOv7PdMHLYVz",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "37080759-bd25-4070-9933-006b20e91881",
+              "name": "hr_email",
+              "value": "vikashg.hds@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        192,
+        96
+      ],
+      "id": "29a1631e-a763-490b-b070-33234a8a9fe5",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "url": "https://drive.google.com/uc?export=download&id=1kSxYPslFEpd3Iw9yKAIRINoGf_Z9H0KL",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        400,
+        0
+      ],
+      "id": "8b297d3b-bd7f-4016-8627-bac6944a089f",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b92c0360-0f0d-4932-92ae-40d57cabaff4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9d9f1034e95f817df7f1687c26773d012e954bd2f7f1a9bcb3fd9ad73f0ba94b"
+  },
+  "nodeGroups": [],
+  "id": "bdw7iaX4NIEVgqor",
+  "tags": []
+}
